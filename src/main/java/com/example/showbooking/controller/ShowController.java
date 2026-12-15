@@ -11,6 +11,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/shows")
+@CrossOrigin(origins = "http://localhost:5500")
 public class ShowController {
     @Autowired
     private ShowService showService;

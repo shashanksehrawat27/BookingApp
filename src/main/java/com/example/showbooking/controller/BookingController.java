@@ -11,6 +11,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/bookings")
+@CrossOrigin(origins = "http://localhost:5500")
 public class BookingController {
     @Autowired
     private BookingService bookingService;
