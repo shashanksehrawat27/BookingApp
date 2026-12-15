@@ -67,17 +67,13 @@ public class ShowControllerTest {
     @Test
     public void testOnboardShowSlots_EmptySlotList() throws Exception {
         String jsonContent = "[]"; // Empty list
-        String expectedResponse = "No slots to onboard";
-
-        when(showService.onboardShowSlots(any(), any())).thenReturn(expectedResponse);
-
         mockMvc.perform(post("/api/shows/onboardSlots")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(jsonContent))
-                .andExpect(status().isOk())
-                .andExpect(content().string(expectedResponse));
+                .andExpect(status().isBadRequest())
+                .andExpect(content().string("No valid slots to onboard"));
 
-        verify(showService, times(1)).onboardShowSlots(any(), any());
+        verify(showService, never()).onboardShowSlots(any(), any());
     }
 
     @Test

@@ -11,6 +11,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/shows")
+@CrossOrigin(origins = "http://localhost:5500")
 public class ShowController {
     @Autowired
     private ShowService showService;
@@ -22,6 +23,10 @@ public class ShowController {
 
     @PostMapping("/onboardSlots")
     public ResponseEntity<String> onboardShowSlots(@RequestBody List<SlotDTO> slots) {
+        if (slots == null || slots.isEmpty() || slots.get(0) == null
+                || slots.get(0).getShowId() == null || slots.get(0).getShowId().isBlank()) {
+            return ResponseEntity.badRequest().body("No valid slots to onboard");
+        }
         return ResponseEntity.ok(showService.onboardShowSlots(slots.get(0).getShowId(), slots));
     }
 

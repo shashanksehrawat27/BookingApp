@@ -9,13 +9,17 @@ import java.util.Queue;
 @Getter
 @Setter
 public class Waitlist {
-    private Queue<String> waitlistedUsers = new LinkedList<>();
+    private Queue<WaitlistEntry> entries = new LinkedList<>();
 
-    public void addToWaitlist(String userName) {
-        waitlistedUsers.add(userName);
+    public void addToWaitlist(String userName, int ticketsRequested) {
+        entries.add(new WaitlistEntry(userName, ticketsRequested));
     }
 
-    public String getFirstInWaitlist() {
-        return waitlistedUsers.poll();
+    public WaitlistEntry peek() {
+        return entries.peek();
+    }
+
+    public WaitlistEntry poll() {
+        return entries.poll();
     }
 }

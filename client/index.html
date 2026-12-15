@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Showtime · BookingApp</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="brand-mark">S</span> Showtime</a>
+    <div class="api-setting"><label for="apiBase">API base URL</label><input id="apiBase" value="http://localhost:8081" aria-label="API base URL"></div>
+  </header>
+  <main id="top" class="shell">
+    <section class="hero"><div><p class="eyebrow">BOOKINGAPP · LOCAL SANDBOX</p><h1>Your show desk.</h1><p class="lede">Register shows, add time slots, and try the ticket booking flow against your local API.</p></div><span class="api-pill"><span class="status-dot"></span> API on port 8081</span></section>
+    <div class="layout">
+      <section class="card">
+        <div class="card-heading"><span class="step">01</span><div><h2>Register a show</h2><p>Give your show an ID and genre.</p></div></div>
+        <form id="showForm" class="form-grid"><label>Show ID<input name="showId" placeholder="e.g. friday-comedy" required></label><label>Genre<select name="genre" required><option value="">Choose a genre</option><option>COMEDY</option><option>THEATRE</option><option>TECH</option><option>SINGING</option></select></label><button class="button primary" type="submit">Register show <span>→</span></button></form>
+        <div id="showNotice" class="notice" aria-live="polite"></div>
+      </section>
+      <section class="card">
+        <div class="card-heading"><span class="step">02</span><div><h2>Set up time slots</h2><p>Each slot runs for one hour. Adjacent times are allowed.</p></div></div>
+        <form id="slotForm" class="form-grid"><label>Show ID<input name="showId" placeholder="ID from step 01" required></label><label>Capacity<input name="capacity" type="number" min="1" value="20" required></label><label>Starts at<input name="startTime" type="time" required></label><label>Ends at<input name="endTime" type="time" required></label><button class="button primary" type="submit">Add slot <span>→</span></button></form>
+        <div id="slotNotice" class="notice" aria-live="polite"></div>
+      </section>
+      <section class="card wide">
+        <div class="card-heading"><span class="step">03</span><div><h2>Find shows</h2><p>Browse the shows registered in this running server.</p></div></div>
+        <form id="browseForm" class="inline-form"><label>Genre<select name="genre"><option>COMEDY</option><option>THEATRE</option><option>TECH</option><option>SINGING</option></select></label><button class="button secondary" type="submit">Load shows</button></form>
+        <div id="showsResult" class="result-list empty-state">Choose a genre and load shows.</div>
+      </section>
+      <section class="card">
+        <div class="card-heading"><span class="step">04</span><div><h2>Book tickets</h2><p>Bookings use a show ID, slot start time, and ticket count.</p></div></div>
+        <form id="bookingForm" class="form-grid"><label>Your name<input name="userName" placeholder="e.g. Alex" required></label><label>Show ID<input name="showId" placeholder="Show ID" required></label><label>Slot starts<input name="time" type="time" required></label><label>Tickets<input name="tickets" type="number" min="1" value="1" required></label><button class="button primary" type="submit">Book tickets <span>→</span></button></form>
+        <div id="bookingNotice" class="notice" aria-live="polite"></div>
+      </section>
+      <section class="card">
+        <div class="card-heading"><span class="step">05</span><div><h2>Manage bookings</h2><p>Look up a user’s bookings or cancel one by its ID.</p></div></div>
+        <form id="lookupForm" class="inline-form"><label>User name<input name="userName" placeholder="Name used to book" required></label><button class="button secondary" type="submit">Find bookings</button></form>
+        <div id="bookingsResult" class="result-list empty-state">No bookings loaded.</div>
+        <form id="cancelForm" class="inline-form cancel-form"><label>Booking ID<input name="bookingId" placeholder="Paste a booking ID" required></label><button class="button danger" type="submit">Cancel booking</button></form>
+        <div id="cancelNotice" class="notice" aria-live="polite"></div>
+      </section>
+    </div>
+    <footer>Local demo · Data resets when the backend restarts</footer>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>

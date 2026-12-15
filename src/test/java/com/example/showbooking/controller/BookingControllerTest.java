@@ -66,7 +66,7 @@ class BookingControllerTest {
 
     @Test
     void cancelBooking_EmptyBookingId() {
-        ResponseEntity<String> response = bookingController.cancelBooking("null");
+        ResponseEntity<String> response = bookingController.cancelBooking("");
 
         assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
         assertEquals("Booking ID cannot be empty", response.getBody());

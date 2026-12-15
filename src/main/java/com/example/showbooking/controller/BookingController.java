@@ -11,6 +11,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/bookings")
+@CrossOrigin(origins = "http://localhost:5500")
 public class BookingController {
     @Autowired
     private BookingService bookingService;
@@ -18,7 +19,7 @@ public class BookingController {
     @PostMapping("/book")
     public ResponseEntity<String> bookTicket(@RequestParam String userName, @RequestParam String showId,
                                              @RequestParam LocalTime time, @RequestParam int tickets) {
-        if (userName.isEmpty() || showId.isEmpty() || tickets <= 0) {
+        if (userName == null || userName.isBlank() || showId == null || showId.isBlank() || time == null || tickets <= 0) {
             return ResponseEntity.badRequest().body("Invalid input parameters");
         }
 
@@ -28,7 +29,7 @@ public class BookingController {
 
     @PostMapping("/cancel")
     public ResponseEntity<String> cancelBooking(@RequestParam String bookingId) {
-        if (bookingId.isEmpty()) {
+        if (bookingId == null || bookingId.isBlank()) {
             return ResponseEntity.badRequest().body("Booking ID cannot be empty");
         }
 
@@ -38,7 +39,7 @@ public class BookingController {
 
     @GetMapping("/user/{userName}")
     public ResponseEntity<List<Booking>> getUserBookings(@PathVariable String userName) {
-        if (userName.isEmpty()) {
+        if (userName == null || userName.isBlank()) {
             return ResponseEntity.badRequest().body(List.of());
         }
 
