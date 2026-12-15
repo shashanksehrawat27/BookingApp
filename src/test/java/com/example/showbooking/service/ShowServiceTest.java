@@ -73,6 +73,25 @@ class ShowServiceTest {
     }
 
     @Test
+    void adjacentSlotsAreAllowed() {
+        showService.registerShow("TMKOC", Genre.COMEDY);
+        SlotDTO first = createSlotDTO("TMKOC", LocalTime.of(9, 0), LocalTime.of(10, 0), 5);
+        SlotDTO next = createSlotDTO("TMKOC", LocalTime.of(10, 0), LocalTime.of(11, 0), 5);
+
+        assertEquals("Slots onboarded successfully!", showService.onboardShowSlots("TMKOC", List.of(first, next)));
+    }
+
+    @Test
+    void invalidBatchDoesNotPartiallyAddSlots() {
+        showService.registerShow("TMKOC", Genre.COMEDY);
+        SlotDTO valid = createSlotDTO("TMKOC", LocalTime.of(9, 0), LocalTime.of(10, 0), 5);
+        SlotDTO invalid = createSlotDTO("TMKOC", LocalTime.of(10, 0), LocalTime.of(11, 0), 0);
+
+        assertEquals("Invalid slot data.", showService.onboardShowSlots("TMKOC", List.of(valid, invalid)));
+        assertTrue(showService.getShowById("TMKOC").getAvailableSlots().isEmpty());
+    }
+
+    @Test
     void testGetShowsByGenre_Success() {
         showService.registerShow("TMKOC", Genre.COMEDY);
         showService.registerShow("The Sonu Nigam Live Event", Genre.SINGING);

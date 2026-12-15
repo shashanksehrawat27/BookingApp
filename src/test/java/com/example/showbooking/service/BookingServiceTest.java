@@ -96,4 +96,18 @@ class BookingServiceTest {
         assertEquals(1, userBBookings.size());
         assertEquals("UserB", userBBookings.get(0).getUserName());
     }
+
+    @Test
+    void cancellationPromotesWaitlistedUserWithTheirRequestedTicketCount() {
+        String firstBooking = bookingService.bookTicket("UserA", show.getShowId(), LocalTime.of(9, 0), 3);
+        bookingService.bookTicket("UserC", show.getShowId(), LocalTime.of(9, 0), 1);
+        bookingService.bookTicket("UserB", show.getShowId(), LocalTime.of(9, 0), 2);
+
+        bookingService.cancelBooking(firstBooking.split(": ")[1]);
+
+        List<Booking> promotedBookings = bookingService.getUserBookings("UserB");
+        assertEquals(1, promotedBookings.size());
+        assertEquals(2, promotedBookings.get(0).getTicketsBooked());
+        assertEquals(2, timeSlot1.getRemainingCapacity());
+    }
 }
